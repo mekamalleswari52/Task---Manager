@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#f4f6f9;
+}
+
+header{
+    background:#2563eb;
+    color:white;
+    padding:15px;
+    display:flex;
+    justify-content:space-between;
+}
+
+.container{
+    max-width:900px;
+    margin:30px auto;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+}
+
+input{
+    width:75%;
+    padding:10px;
+}
+
+button{
+    padding:10px;
+}
+
+.task{
+    background:#eee;
+    padding:10px;
+    margin-top:10px;
+    display:flex;
+    justify-content:space-between;
+}
+
+.logout{
+    background:red;
+    color:white;
+    border:none;
+}
+
+.add{
+    background:green;
+    color:white;
+    border:none;
+}
+
+.delete{
+    background:#dc2626;
+    color:white;
+    border:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<h2>Task Dashboard</h2>
+
+<button class="logout" onclick="logout()">
+Logout
+</button>
+
+</header>
+
+<div class="container">
+
+<h3>
+Welcome
+<span id="user"></span>
+</h3>
+
+<input
+type="text"
+id="taskInput"
+placeholder="Enter task">
+
+<button
+class="add"
+onclick="addTask()">
+Add Task
+</button>
+
+<div id="taskList"></div>
+
+</div>
+
+<script>
+
+if(localStorage.getItem("loggedIn")
+!== "true"){
+
+window.location.href="index.html";
+
+}
+
+document.getElementById("user")
+.innerHTML=
+localStorage.getItem("username");
+
+let tasks=
+JSON.parse(
+localStorage.getItem("tasks")
+)||[];
+
+function saveTasks(){
+
+localStorage.setItem(
+"tasks",
+JSON.stringify(tasks)
+);
+
+}
+
+function addTask(){
+
+const task=
+document.getElementById(
+"taskInput"
+).value;
+
+if(task==="") return;
+
+tasks.push(task);
+
+saveTasks();
+
+renderTasks();
+
+document.getElementById(
+"taskInput"
+).value="";
+}
+
+function renderTasks(){
+
+const list=
+document.getElementById(
+"taskList"
+);
+
+list.innerHTML="";
+
+tasks.forEach((task,index)=>{
+
+list.innerHTML+=`
+
+<div class="task">
+
+<span>${task}</span>
+
+<button
+class="delete"
+onclick="deleteTask(${index})">
+
+Delete
+
+</button>
+
+</div>
+
+`;
+
+});
+
+}
+
+function deleteTask(index){
+
+tasks.splice(index,1);
+
+saveTasks();
+
+renderTasks();
+
+}
+
+function logout(){
+
+localStorage.clear();
+
+window.location.href=
+"index.html";
+
+}
+
+renderTasks();
+
+</script>
+
+</body>
+</html>
